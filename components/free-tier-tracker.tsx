@@ -36,9 +36,9 @@ export default function FreeTierTracker({
                             className={`bg-white rounded-xl p-5 shadow-sm border border-l-4 transition-all ${warn.percentage >= 85 ? "border-l-orange-500" : "border-slate-100"}`}
                         >
                             <div className="flex justify-between items-start mb-3">
-                                <div className="flex items-center">
+                                <div className="flex items-start flex-1 min-w-0">
                                     <span
-                                        className={`px-2 py-1 rounded text-xs font-bold mr-2 ${warn.provider === "AWS"
+                                        className={`px-2 py-1 rounded text-xs font-bold mr-2 shrink-0 ${warn.provider === "AWS"
                                             ? "bg-orange-100 text-orange-700"
                                             : warn.provider === "Azure"
                                                 ? "bg-blue-100 text-blue-700"
@@ -47,12 +47,12 @@ export default function FreeTierTracker({
                                     >
                                         {warn.provider}
                                     </span>
-                                    <h4 className="font-semibold text-slate-900 truncate max-w-[150px]" title={warn.service}>
+                                    <h4 className="font-semibold text-slate-900 break-words leading-snug pr-3">
                                         {warn.service}
                                     </h4>
                                 </div>
                                 {warn.percentage >= 80 ? (
-                                    <span className="text-xs font-medium text-orange-600 bg-orange-50 px-2 py-1 rounded-full">
+                                    <span className="text-xs font-medium text-orange-600 bg-orange-50 px-2 py-1 rounded-full shrink-0 ml-2">
                                         Limit Near
                                     </span>
                                 ) : null}
